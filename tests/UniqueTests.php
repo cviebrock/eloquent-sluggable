@@ -55,6 +55,30 @@ class UniqueTests extends TestCase
     }
 
     /**
+     * Test that similar slugs that only start with a number don't affect the suffix.
+     */
+    public function testUniqueIgnoresSlugsThatStartWithANumber(): void
+    {
+        Post::create([
+            'title' => 'A post title',
+        ]);
+        $post2 = Post::create([
+            'title' => 'A post title 2024 recap',
+        ]);
+        self::assertEquals('a-post-title-2024-recap', $post2->slug);
+
+        $post3 = Post::create([
+            'title' => 'A post title',
+        ]);
+        self::assertEquals('a-post-title-2', $post3->slug);
+
+        $post4 = Post::create([
+            'title' => 'A post title',
+        ]);
+        self::assertEquals('a-post-title-3', $post4->slug);
+    }
+
+    /**
      * Test custom unique query scopes.
      */
     public function testCustomUniqueQueryScope(): void
