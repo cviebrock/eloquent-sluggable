@@ -1,5 +1,10 @@
 # Change Log
 
+## 13.0.3 - 01-Jan-2027
+
+- fixes issue generating new suffixes when existing slugs have numeric elements (#633, thanks @keithgulbro)
+
+
 ## 13.0.2 - 15-Oct-2026
 
 - fixes overriding configuration in `SlugService::createSlug()` (#631, thanks @dajiaohuang)
