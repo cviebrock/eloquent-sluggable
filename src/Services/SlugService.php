@@ -294,8 +294,12 @@ class SlugService
             return end($suffix);
         }
 
+        // Only count values that are a number and nothing else, so that a slug
+        // like "my-post-2024-recap" doesn't affect the suffix for "my-post".
         $list->transform(function ($value, $key) use ($len) {
-            return (int) substr($value, $len);
+            $suffix = substr($value, $len);
+
+            return ctype_digit($suffix) ? (int) $suffix : 0;
         });
 
         $max = $list->max();
